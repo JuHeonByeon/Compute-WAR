@@ -1,0 +1,10 @@
+id,owner,scope,depends,acceptance,status
+T01,A,contract and dependency lock,,interface + install,PASS_LOCAL
+T02,B,map data,T01,actual 91 hexes + 3 spawns + H3 adjacency,PASS_LOCAL
+T03,C,game backend,T01;T02,authority and valid state,PASS_LOCAL
+T04,D,game UI,T01,actual API shell; 1280/1920,PASS_LOCAL
+T05,E,map UI,T01;T02,neighborhood z16 + zoom/pan + colors and world view,PASS_LOCAL
+T06,F,compute server+worker,T01;T03,explicit consent + cap + verify + stop,PASS_LOCAL
+T07,A,integrate,T02;T03;T04;T05;T06,build and private execution,PASS_LOCAL
+T08,G,QA,T07,two sessions + error/authority + compute caps + UI review,PASS_LOCAL
+T09,A,package,T08,lockfiles + startup instructions + evidence + status,PACKAGED

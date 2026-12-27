@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cw_bg">#0D1726</color>
+    <color name="cw_card">#18263E</color>
+    <color name="cw_text">#F2F5FA</color>
+    <color name="cw_muted">#B5C4D7</color>
+    <color name="cw_accent">#4DCEBE</color>
+</resources>

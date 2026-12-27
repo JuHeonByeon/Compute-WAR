@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Compute War</string>
+    <string name="loading">게임 서버에 연결 중…</string>
+    <string name="network_title">게임 서버에 연결할 수 없습니다</string>
+    <string name="network_release">인터넷 연결을 확인한 후 다시 시도하세요. 승인된 HTTPS 게임 서버가 필요합니다.</string>
+    <string name="network_debug">PC에서 로컬 게임 서버를 실행하고 adb reverse tcp:8000 tcp:8000 명령을 실행하세요. 비공개 테스트는 원격 HTTP 서버를 지원하지 않습니다.</string>
+    <string name="blocked_title">다른 사이트로의 이동을 차단했습니다</string>
+    <string name="blocked_body">승인된 게임 주소가 아니므로 외부 페이지를 열지 않았습니다.</string>
+    <string name="tls_title">보안 연결 실패</string>
+    <string name="tls_body">인증서 또는 보안 연결을 검증하지 못했습니다. 보안 검사를 무시하지 않습니다.</string>
+    <string name="config_title">게임 주소가 설정되지 않았습니다</string>
+    <string name="config_body">승인된 게임 주소가 없는 빌드입니다. 네트워크 세션을 시작할 수 없습니다.</string>
+    <string name="renderer_title">게임 화면이 중지되었습니다</string>
+    <string name="renderer_body">Android WebView 렌더러가 중지되었습니다. 다시 시도하면 새 화면을 엽니다.</string>
+    <string name="retry">다시 시도</string>
+    <string name="close_app">앱 닫기</string>
+</resources>

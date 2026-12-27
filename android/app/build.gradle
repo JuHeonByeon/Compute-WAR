@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The host must be an explicitly approved owned HTTPS origin. Do not
+// manufacture an endpoint, embed credentials, or permit HTTP in release.
+String suppliedOrigin = providers.gradleProperty('gameHttpsOrigin').orNull
+String releaseOrigin = null
+if (suppliedOrigin != null && !suppliedOrigin.empty) {
+    try {
+        java.net.URI u = new java.net.URI(suppliedOrigin)
+        String h = u.host
+        if (u.scheme != 'https' || h == null || u.userInfo != null ||
+                !(u.path in ['', '/']) || u.query != null || u.fragment != null ||
+                !(h ==~ /(?i)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?/) ||
+                h.toLowerCase(java.util.Locale.ROOT).endsWith('.localhost') ||
+                h.toLowerCase(java.util.Locale.ROOT).endsWith('.local') ||
+                (u.port != -1 && (u.port < 1 || u.port > 65535))) {
+            throw new IllegalArgumentException('Expected exact HTTPS DNS origin.')
+        }
+        releaseOrigin = 'https://' + h.toLowerCase(java.util.Locale.ROOT) +
+                ((u.port == -1 || u.port == 443) ? '' : ':' + u.port)
+    } catch (Exception e) {
+        // Avoid echoing the input because the operator may have pasted a secret.
+        throw new GradleException('Invalid gameHttpsOrigin. Provide only an approved owned origin such as https://your-owned-host.example (no path/query/credentials).')
+    }
+}
+if (releaseOrigin == null &&
+        gradle.startParameter.taskNames.any { it.toLowerCase(java.util.Locale.ROOT).contains('release') }) {
+    throw new GradleException('Release blocked: supply the explicitly approved owned HTTPS origin with -PgameHttpsOrigin. Public hosting/upload is not part of this local demo.')
+}
+
+android {
+    namespace 'kr.rockmed.computewar'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'kr.rockmed.computewar'
+        minSdk 26
+        targetSdk 36
+        versionCode 40002
+        versionName '4.0.1'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-local'
+            debuggable true
+            buildConfigField 'String', 'GAME_ORIGIN', '"http://127.0.0.1:8000"'
+        }
+        release {
+            debuggable false
+            minifyEnabled false
+            // No release signing config supplied. The owner must arrange Play
+            // App Signing and approved upload key separately, never in source.
+            buildConfigField 'String', 'GAME_ORIGIN', '"' + (releaseOrigin ?: '') + '"'
+        }
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().withBuildType('release')) { variantBuilder ->
+        if (releaseOrigin == null) {
+            variantBuilder.enable = false
+        }
+    }
+}

@@ -1,0 +1,421 @@
+/* V4 city federation refinements. Reuse tested v3 base rhythm and responsive shell. */
+.city-shell .nav-list{gap:2px}
+.city-shell .nav-item{min-height:37px;padding-top:5px;padding-bottom:5px}
+.city-shell .nav-item strong{font-size:12px}
+.city-shell .nav-item small{font-size:9px}
+.side-territory{display:flex;flex-direction:column;gap:5px;margin:0 3px 9px;padding:6px 8px;border:1px solid #2b4a58;border-radius:6px;background:#142b38;color:#a3c2cf;font-size:11px}
+.side-territory>span{display:flex;justify-content:space-between;gap:8px}
+.side-territory b{color:#86dfd2;font-variant-numeric:tabular-nums}
+.side-territory .progress-track{margin:0;height:4px}
+.city-metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.city-metric-grid>div,.vote-tally>div{padding:8px 9px;border:1px solid #2c4859;background:#162b39;border-radius:6px;display:flex;flex-direction:column;gap:4px}
+.city-metric-grid small,.vote-tally small{font-size:10px;color:#9db8ca}.city-metric-grid strong{font-variant-numeric:tabular-nums;font-size:20px;color:#e0f2f6}
+.vote-tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.vote-tally strong{font-size:18px;font-variant-numeric:tabular-nums;color:#82dccc}
+.vote-tally>div:nth-child(2) strong{color:#e5b59e}
+.v4-hint{display:flex;gap:7px;align-items:flex-start;font-size:11px;color:#a7bdcc;line-height:1.55;border:1px solid #375164;border-radius:6px;background:#142b3b;padding:9px 10px;margin:8px 0 12px;word-break:keep-all}
+.v4-hint svg{color:#82c9c9;margin-top:2px}
+.candidate-list{display:flex;flex-direction:column;gap:6px;margin:7px 0}
+.candidate-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #2c4759;background:#182f3e;border-radius:5px;min-width:0}
+.candidate-row>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.candidate-row strong{font-size:12px;overflow-wrap:anywhere}.candidate-row small{font-size:10px;color:#9fbac9}
+.mini-btn{background:#23505a;color:#aaf0e3;border:1px solid #417a7d;border-radius:5px;padding:6px 10px;min-height:30px;font-size:11px;font-weight:700;white-space:nowrap}
+.mini-btn:hover:not(:disabled){background:#30626b}.mini-btn:disabled{opacity:.4}
+.contest-power{padding:3px 0 5px}.contest-power>div:not(.progress-track){display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a9c0cc}.contest-power b{font-size:16px;color:#e1eff4;font-variant-numeric:tabular-nums}.contest-power .progress-track:last-child span{background:#d2a25f}
+.invite-field{display:flex;flex-direction:column;gap:5px;margin:12px 0 6px;color:#d1e3ef;font-size:12px;font-weight:650}
+.invite-field>span{display:flex;align-items:center;gap:8px}.invite-field small{font-size:10px;color:#8ea9b8;font-weight:500}
+.invite-field input,.invite-copy input{font:inherit;background:#102632;color:#e3f3fa;border:1px solid #345467;border-radius:6px;padding:10px;min-width:0;width:100%}
+.invite-field input:focus,.invite-copy input:focus{outline:2px solid #4dcebe;outline-offset:2px}
+.invite-copy{display:flex;align-items:center;gap:7px;margin:8px 0}
+.invite-copy input{padding:7px 8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.05em;user-select:all}
+.city-lobby .lobby-content{gap:55px}.city-lobby .lobby-card{padding:19px}.city-lobby .faction-options{margin-bottom:14px}.city-lobby .faction-option{min-height:56px;padding:7px 10px}
+.city-lobby .profile-disclaimer{margin:6px 0 10px}
+.city-shell .detail-content .eyebrow{margin-top:8px}
+.city-shell .detail-content .owned-row{width:100%;margin-bottom:4px}
+.city-shell .map-footer{gap:11px}
+@media(min-width:981px) and (max-width:1400px){.city-shell .workspace{grid-template-columns:204px minmax(0,1fr) 326px}.city-shell .nav-item{min-height:34px}.city-shell .detail-content{padding:11px}}
+@media(min-width:981px) and (max-width:1120px){.city-shell .workspace{grid-template-columns:180px minmax(0,1fr) 296px}}
+@media(max-width:980px){.city-lobby .lobby-content{gap:25px}.city-shell .map-footer{gap:7px}.city-shell .map-footer-label{display:none}}
+@media(max-width:650px){.city-lobby .lobby-content{gap:18px}.city-lobby .lobby-card{padding:15px}.city-shell .map-footer{font-size:9px}.city-shell .version-tag{display:none}.city-shell .map-footer b{font-size:11px}}
+/* Play private Android game mode: no device-profile selector or compute CTA. */
+.android-profile{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #3e686d;background:#173741;border-radius:8px;color:#8adfd2}
+.android-profile>div{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.android-profile strong{font-size:13px;color:#ddf0f3}
+.android-profile small{font-size:11px;color:#9abfce}
+.android-client .device-footer{min-height:65px}
+.android-client .invite-copy input{min-height:38px}
+@media(max-width:650px){.android-client .lobby-header .local-badge{font-size:8px}.android-client .lobby-card .profile-disclaimer{font-size:11px}}
+
+/* Android landscape only: preserve the existing React/map instances on rotation. */
+.landscape-feed-toggle,.activity-landscape-close{display:none}
+@media (orientation:landscape){
+  .game-shell.android-client{
+    position:relative;height:100dvh;min-height:0;overflow:hidden;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    width:100%;max-width:100vw;
+  }
+  .android-client .topbar{
+    position:relative;top:auto;z-index:30;display:flex;flex-wrap:nowrap;gap:9px;
+    height:52px;min-height:52px;flex:0 0 52px;padding:4px 8px;overflow:hidden;
+  }
+  .android-client .topbar .brand{order:0;gap:5px;min-width:0;max-width:158px}
+  .android-client .topbar .brand>svg{width:26px;height:31px}
+  .android-client .topbar .brand>div>span{font-size:12px;letter-spacing:.03em}
+  .android-client .topbar .brand small{display:none}
+  .android-client .topbar .hud{order:1;flex:1 1 0;min-width:0;max-width:none;width:auto;gap:5px;margin:0}
+  .android-client .hud-stat{gap:5px;padding:4px 6px;min-width:0;max-height:42px}
+  .android-client .hud-stat>div{min-width:0}
+  .android-client .hud-stat small{font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .android-client .hud-stat strong{font-size:15px}
+  .android-client .hud-icon{width:23px;height:23px}
+  .android-client .hud-icon>svg{width:16px;height:16px}
+  .android-client .topbar-right{order:2;gap:7px;margin:0;min-width:0}
+  .android-client .topbar-right .status-chip{display:none}
+  .android-client .season-box small{font-size:8px}
+  .android-client .season-box strong{font-size:15px;gap:4px}
+  .android-client .account-button{min-width:44px;min-height:44px;padding:5px;justify-content:center}
+  .android-client .account-button .faction-mark{width:31px!important;height:31px!important}
+  .android-client .account-button>span:last-child{display:none}
+  .android-client .workspace{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(222px,34vw,350px);
+    grid-template-rows:minmax(0,1fr);gap:6px;padding:6px;flex:1 1 0;
+    min-height:0;min-width:0;width:100%;overflow:hidden;position:relative
+  }
+  .android-client .workspace:has(.activity-collapsed){grid-template-rows:minmax(0,1fr)}
+  .android-client .map-section{grid-column:1;grid-row:1;min-height:0;min-width:0;overflow:hidden;flex:none}
+  .android-client .map-head{min-height:48px;height:48px;flex:0 0 48px;padding:2px 7px;gap:4px}
+  .android-client .map-head>div:first-child{min-width:0;overflow:hidden}
+  .android-client .map-head .eyebrow{font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .android-client .map-head h1{font-size:17px;line-height:1.1;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .android-client .map-head p{display:none}
+  .android-client .map-tools{gap:3px;flex:0 0 auto}
+  .android-client .map-tools .icon-button,.android-client .map-tools .map-toggle{
+    display:inline-flex;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;
+  }
+  .android-client .map-tools .map-toggle span{display:none}
+  .android-client .map-tools .landscape-feed-toggle{display:inline-flex}
+  .android-client .map-tools .mobile-menu-toggle{display:none} /* persistent bottom menu holds the same action */
+  .android-client .map-stage{height:auto;min-height:0;min-width:0;flex:1 1 0;overflow:hidden}
+  .android-client .map-footer{height:23px;min-height:23px;padding:2px 6px;gap:8px;flex:0 0 23px;font-size:9px;overflow:hidden}
+  .android-client .map-footer b{font-size:11px}
+  .android-client .map-footer-label{display:none}
+  .android-client .version-tag{font-size:8px;margin-left:auto;display:inline}
+  .android-client .detail-panel{grid-column:2;grid-row:1;min-height:0;min-width:0;max-height:none;flex:none;overflow:hidden}
+  .android-client .detail-panel .panel-heading{min-height:48px;flex:0 0 auto;padding:5px 9px;gap:3px}
+  .android-client .panel-heading .eyebrow{font-size:8px}
+  .android-client .panel-heading h2{font-size:14px;line-height:1.15;margin-top:3px}
+  .android-client .panel-back{width:40px;min-width:40px;height:40px;min-height:40px}
+  .android-client .detail-content{min-height:0;min-width:0;flex:1 1 0;padding:9px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#52778b #142431}
+  .android-client .detail-content .btn,.android-client .detail-content .mini-btn,.android-client .detail-content select,.android-client .detail-content .owned-row{min-height:44px}
+  .android-client .tile-summary h3{font-size:19px;margin:7px 0 4px}
+  .android-client .tile-summary{padding-bottom:7px}
+  .android-client .tile-metrics strong{font-size:20px}
+  .android-client .tile-metrics small{font-size:10px}
+  .android-client .tile-metrics{margin-bottom:7px;gap:5px}
+  .android-client .line-detail{font-size:11px;padding:5px 0}
+  .android-client .tile-footer{margin-top:9px;padding-top:8px}
+  .android-client .detail-content .section-break{margin:10px 0}
+  .android-client .empty-state{min-height:0;padding:12px 6px}
+  .android-client .empty-icon{width:43px;height:43px}
+  .android-client .sidebar{
+    display:none;position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);
+    bottom:calc(48px + env(safe-area-inset-bottom));width:min(280px,48vw);z-index:61;
+    grid-column:auto;grid-row:auto;border-radius:0 10px 10px 0;padding:10px;box-shadow:12px 0 40px #0009
+  }
+  .android-client .sidebar.sidebar-open{display:flex}
+  .android-client .side-scroll{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+  .android-client .sidebar .nav-item{min-height:44px}
+  .android-client .sidebar .sidebar-rank{display:block}
+  .android-client .sidebar .device-footer{min-height:50px;margin-top:7px;padding:7px 9px}
+  .android-client .mobile-sidebar-overlay{display:block;position:fixed;inset:0 0 calc(48px + env(safe-area-inset-bottom));z-index:60;background:#070e18b8}
+  .android-client .mobile-nav{
+    position:static;display:flex;align-items:stretch;justify-content:space-around;
+    flex:0 0 calc(48px + env(safe-area-inset-bottom));height:calc(48px + env(safe-area-inset-bottom));min-height:48px;padding-bottom:env(safe-area-inset-bottom);
+    z-index:65;background:#112735;border-top:1px solid #315065;box-shadow:0 -5px 18px #0b142070;
+  }
+  .android-client .mobile-nav button{min-width:44px;min-height:44px;flex:1;gap:5px;flex-direction:row;font-size:11px;white-space:nowrap}
+  .android-client .mobile-nav button svg{width:18px;height:18px}
+  .android-client .statusbar{display:none}
+  /* Keep the activity feed reachable without sacrificing scarce landscape map height. */
+  .android-client .activity-panel{display:none}
+  .android-client .activity-panel.landscape-feed-open{
+    display:flex;position:absolute;left:10px;top:10px;bottom:10px;width:min(480px,calc(66% - 18px));height:auto;
+    grid-column:auto;grid-row:auto;z-index:35;min-height:0;background:#101f2cf8;box-shadow:0 9px 30px #0009
+  }
+  .android-client .activity-panel.landscape-feed-open .activity-heading{min-height:44px;height:44px}
+  .android-client .activity-panel.landscape-feed-open .activity-list{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0}
+  .android-client .activity-panel.landscape-feed-open .activity-heading>div>span:last-child{display:none}
+  .android-client .activity-normal-label{display:none}
+  .android-client .activity-landscape-close{display:inline;color:#aee1d7;font-size:12px}
+  .android-client .activity-panel.landscape-feed-open .activity-heading strong{font-size:10px}
+  .android-client .event-row{grid-template-columns:56px 80px minmax(0,1fr);gap:5px}
+  .android-client .toast-region{bottom:calc(55px + env(safe-area-inset-bottom));right:10px;max-width:min(350px,calc(100vw - 20px))}
+  .android-client .confirm-modal{max-height:calc(100dvh - 24px);overflow-y:auto}
+  .android-client .confirm-modal .btn{min-height:44px}
+  /* Map overlay controls become a single horizontal row; no controls extend beyond map canvas. */
+  .android-client .map-stage .cw-map-frame{border-radius:8px;min-height:0}
+  .android-client .map-stage .cw-map-top{left:8px;right:8px;top:7px;gap:3px;max-width:calc(100% - 16px)}
+  .android-client .map-stage .cw-map-identity{max-width:180px}
+  .android-client .map-stage .cw-map-title{font-size:15px;line-height:1.05;margin:3px 0}
+  .android-client .map-stage .cw-map-kicker{font-size:8px;letter-spacing:.6px}
+  .android-client .map-stage .cw-map-subtitle,.android-client .map-stage .cw-map-stage-badge,.android-client .map-stage .cw-map-mini-stats{display:none}
+  .android-client .map-stage .cw-map-toolbar{top:5px;right:5px;gap:4px;flex-direction:row;align-items:center}
+  .android-client .map-stage .cw-map-tool,.android-client .map-stage .cw-map-zoom-tools button{
+    width:44px;min-width:44px;height:44px;min-height:44px;padding:0;flex-shrink:0;border-radius:6px;
+  }
+  .android-client .map-stage .cw-map-tool span{display:none}
+  .android-client .map-stage .cw-map-zoom-tools{flex-direction:row;gap:3px;box-shadow:none}
+  .android-client .map-stage .cw-map-zoom-tools button:first-child,.android-client .map-stage .cw-map-zoom-tools button:last-child{border-radius:6px;border:1px solid rgba(133,181,184,.28)}
+  .android-client .map-stage .cw-map-status{left:8px;right:70px;bottom:67px;gap:3px}
+  .android-client .map-stage .cw-map-mode{padding:3px 5px;font-size:9px}
+  .android-client .map-stage .cw-map-legend{left:8px;bottom:23px;max-width:calc(100% - 88px);padding:5px 7px}
+  .android-client .map-stage .cw-map-legend-title{font-size:9px;margin-bottom:4px;line-height:10px}
+  .android-client .map-stage .cw-map-legend-items{font-size:9px;gap:4px 8px;line-height:11px}
+  .android-client .map-stage .cw-map-coordinates{bottom:24px;right:6px;font-size:8px;line-height:11px}
+  .android-client .map-stage .cw-map-coordinates span:last-child{display:none}
+  .android-client .map-stage .cw-map-credit{font-size:8px;line-height:10px;padding:2px 4px}
+  .city-lobby.android-client .lobby-header{padding:8px 12px}
+  .city-lobby.android-client .lobby-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start;padding:10px 12px 15px;margin:auto}
+  .city-lobby.android-client .lobby-intro h1{font-size:clamp(25px,5vw,45px);margin:9px 0 12px}
+  .city-lobby.android-client .lobby-intro>p{font-size:12px;line-height:1.55}
+  .city-lobby.android-client .lobby-features{margin:10px 0;gap:8px}
+  .city-lobby.android-client .lobby-features span{font-size:10px}
+  .city-lobby.android-client .lobby-warning{padding:7px;font-size:10px;line-height:1.45}
+  .city-lobby.android-client .lobby-content .lobby-card{padding:12px}
+  .city-lobby.android-client .lobby-card h2{font-size:17px}
+  .city-lobby.android-client .lobby-card>p{font-size:11px;margin:6px 0 8px}
+  .city-lobby.android-client .city-options{gap:5px;margin-bottom:9px}
+  .city-lobby.android-client .faction-option{min-height:44px;padding:6px 8px;gap:6px}
+  .city-lobby.android-client .faction-option .faction-mark{width:32px!important;height:32px!important;font-size:14px}
+  .city-lobby.android-client .faction-option strong{font-size:12px}
+  .city-lobby.android-client .faction-option small{font-size:9px;line-height:1.2}
+  .city-lobby.android-client .android-profile{padding:6px 8px;gap:6px}
+  .city-lobby.android-client .android-profile strong{font-size:11px}
+  .city-lobby.android-client .android-profile small{font-size:9px}
+  .city-lobby.android-client .step-label{margin-bottom:5px;font-size:9px}
+  .city-lobby.android-client .invite-field{margin:6px 0}
+  .city-lobby.android-client .invite-field input{min-height:44px}
+  .city-lobby.android-client .profile-disclaimer{font-size:10px}
+  .city-lobby.android-client .lobby-bottom{padding:8px 12px;font-size:8px}
+}
+@media(orientation:landscape) and (max-width:760px){
+  .android-client .topbar{gap:5px;padding-left:5px;padding-right:5px}
+  .android-client .topbar .brand{max-width:110px}
+  .android-client .topbar .brand>div>span{font-size:10px}
+  .android-client .topbar .brand>svg{width:21px;height:27px}
+  .android-client .topbar .hud{gap:3px}
+  .android-client .hud-stat{padding:3px 4px;gap:3px}
+  .android-client .hud-stat small{font-size:8px}
+  .android-client .hud-stat strong{font-size:14px}
+  .android-client .hud-icon{width:19px;height:20px}
+  .android-client .hud-icon>svg{width:13px;height:13px}
+  .android-client .topbar-right{gap:4px}
+  .android-client .season-box small{font-size:7px}
+  .android-client .season-box strong{font-size:13px}
+  .android-client .workspace{grid-template-columns:minmax(0,1fr) clamp(210px,36vw,280px);gap:5px;padding:5px}
+  .android-client .map-head h1{font-size:15px}
+  .android-client .map-head .eyebrow{font-size:7px;letter-spacing:.03em}
+  .android-client .map-stage .cw-map-identity{display:none}
+  .android-client .map-stage .cw-map-toolbar{right:4px;gap:3px}
+  .android-client .map-stage .cw-map-status{bottom:64px;right:6px}
+  .android-client .map-stage .cw-map-mode{font-size:8px}
+  .android-client .map-stage .cw-map-legend{max-width:calc(100% - 64px)}
+  .android-client .map-stage .cw-map-legend-title span{display:none}
+  .android-client .map-stage .cw-map-coordinates span:first-child{display:none}
+  .android-client .map-stage .cw-map-credit{font-size:7px}
+  .android-client .activity-panel.landscape-feed-open{width:calc(62% - 18px)}
+  .android-client .version-tag{display:none}
+}
+@media(orientation:landscape) and (max-width:568px){
+  .android-client .topbar .brand>div{display:none}
+  .android-client .topbar .brand>svg{width:26px}
+  .android-client .workspace{grid-template-columns:minmax(0,1fr) 204px}
+  .android-client .map-tools .landscape-feed-toggle{display:none}
+  .android-client .map-stage .cw-map-toolbar{left:2px;right:2px;justify-content:flex-end;gap:2px}
+  .android-client .map-stage .cw-map-status{bottom:60px}
+  .android-client .map-footer>span:nth-child(3){display:none}
+}
+/* City shortcuts share the tool row on roomy landscape viewports. */
+@media(orientation:landscape){
+  .android-client .map-stage .cw-map-identity{display:none}
+  .android-client .map-stage .cw-map-city-strip{left:5px;top:5px;max-width:calc(100% - 292px);gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .android-client .map-stage .cw-map-city-strip::-webkit-scrollbar{display:none}
+  .android-client .map-stage .cw-map-city-chip{min-height:44px;min-width:44px;padding:5px;justify-content:center;flex:0 0 auto;font-size:10px}
+  .android-client .map-stage .cw-map-city-chip small{display:none}
+}
+@media(orientation:landscape) and (max-width:800px){
+  .android-client .map-stage .cw-map-city-strip{top:53px;max-width:calc(100% - 12px)}
+  .android-client .map-stage .cw-map-status{bottom:64px;left:auto;right:6px;max-width:55%;justify-content:flex-end}
+  .android-client .map-stage .cw-map-status .cw-map-mode{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media(orientation:landscape) and (max-width:568px){
+  .android-client .map-tools .landscape-feed-toggle{display:inline-flex}
+  .android-client .map-stage .cw-map-city-strip{top:52px;gap:2px}
+}
+
+/* Map-first Android strategy view. Original artwork and controls; layout inspiration
+   from map-centric mobile strategy conventions, not copied assets. */
+.android-client.map-first{
+  position:relative;display:flex;flex-direction:column;min-height:0;height:100dvh;max-width:100vw;
+  overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)
+}
+.android-client.map-first .topbar{
+  position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;
+  gap:3px 7px;height:94px;min-height:94px;flex:0 0 94px;padding:3px 7px 4px;overflow:hidden;
+  background:linear-gradient(100deg,#112c36,#102431 65%,#0e202c)
+}
+.android-client.map-first .topbar .brand{order:0;max-width:none;min-width:0;gap:5px}
+.android-client.map-first .topbar .brand>svg{height:30px;width:26px}
+.android-client.map-first .topbar .brand>div>span{font-size:13px;letter-spacing:.035em}
+.android-client.map-first .topbar .brand small{display:none}
+.android-client.map-first .topbar-right{order:1;gap:4px;margin-left:auto;min-width:0;flex:0 0 auto}
+.android-client.map-first .topbar-right .status-chip{display:none}
+.android-client.map-first .season-box small{font-size:7px}
+.android-client.map-first .season-box strong{font-size:14px;gap:4px}
+.android-client.map-first .account-button{min-width:44px;height:44px;min-height:44px;justify-content:center;padding:5px}
+.android-client.map-first .account-button>span:last-child{display:none}
+.android-client.map-first .account-button .faction-mark{width:30px!important;height:30px!important}
+.android-edge-controls{display:flex;gap:4px;align-items:center}
+.android-client.map-first .android-edge-controls .icon-button{width:44px;height:44px;min-width:44px;min-height:44px;background:#132e3b;border-color:#39576a}
+.android-client.map-first .topbar .hud{
+  order:2;flex:1 1 100%;gap:5px;margin:0;max-width:none;width:100%;min-width:0;align-items:stretch
+}
+.android-client.map-first .hud-stat{min-width:0;max-height:39px;padding:3px 7px;gap:7px}
+.android-client.map-first .hud-stat small{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.android-client.map-first .hud-stat strong{font-size:16px}
+.android-client.map-first .hud-icon{height:23px;width:23px}
+.android-client.map-first .hud-icon>svg{height:16px;width:16px}
+.android-client.map-first .workspace{
+  display:block;position:relative;width:100%;min-width:0;min-height:0;
+  flex:1 1 0;overflow:hidden;padding:0;gap:0;background:#091c28;
+}
+.android-client.map-first .map-section{
+  position:absolute;inset:0;display:flex;flex-direction:column;width:100%;height:100%;
+  padding:0;margin:0;border:0;border-radius:0;overflow:hidden;min-width:0;min-height:0;
+}
+.android-client.map-first .map-head{display:none}
+.android-client.map-first .map-stage{flex:1 1 0;min-width:0;min-height:0;height:100%;width:100%;overflow:hidden}
+.android-client.map-first .map-footer{
+  /* Keep semantic server state for assistive tech; actual owned count lives in compact HUD. */
+  position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;
+  min-height:0!important;padding:0!important;margin:-1px!important;border:0!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;
+}
+.android-client.map-first .map-stage .cw-map-frame{width:100%;height:100%;min-height:0;border-radius:0;border:0;box-shadow:none}
+.android-client.map-first .map-stage .cw-map-top{display:none}
+.android-client.map-first .map-stage .cw-map-toolbar{
+  position:absolute;left:auto;right:7px;top:8px;bottom:auto;gap:4px;display:flex;flex-direction:column;align-items:stretch;
+}
+.android-client.map-first .map-stage .cw-map-tool,.android-client.map-first .map-stage .cw-map-zoom-tools button{
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-shrink:0;border-radius:7px;
+}
+.android-client.map-first .map-stage .cw-map-tool span{display:none}
+.android-client.map-first .map-stage .cw-map-tool svg,.android-client.map-first .map-stage .cw-map-zoom-tools svg{width:19px;height:19px}
+.android-client.map-first .map-stage .cw-map-zoom-tools{display:flex;flex-direction:column;gap:2px}
+.android-client.map-first .map-stage .cw-map-zoom-tools button:first-child,.android-client.map-first .map-stage .cw-map-zoom-tools button:last-child{border-radius:7px;border:1px solid rgba(133,181,184,.28)}
+.android-client.map-first .map-stage .cw-map-city-strip{
+  top:8px;left:8px;right:auto;max-width:calc(100% - 69px);gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none
+}
+.android-client.map-first .map-stage .cw-map-city-strip::-webkit-scrollbar{display:none}
+.android-client.map-first .map-stage .cw-map-city-chip{min-height:44px;min-width:44px;padding:5px 8px;flex:0 0 auto;font-size:11px;justify-content:center}
+.android-client.map-first .map-stage .cw-map-city-chip small{display:none}
+.android-client.map-first .map-stage .cw-map-status{left:8px;right:59px;bottom:94px;max-width:calc(100% - 67px);gap:4px;justify-content:flex-start}
+.android-client.map-first .map-stage .cw-map-mode{font-size:9px;padding:3px 6px}
+.android-client.map-first .map-stage .cw-map-legend{left:8px;bottom:34px;max-width:calc(100% - 90px);padding:6px 8px}
+.android-client.map-first .map-stage .cw-map-legend-title{font-size:9px}
+.android-client.map-first .map-stage .cw-map-legend-items{font-size:9px;gap:5px 8px}
+.android-client.map-first .map-stage .cw-map-coordinates{right:8px;bottom:34px;font-size:8px}
+.android-client.map-first .map-stage .cw-map-credit{padding:3px 5px;font-size:8px;line-height:11px;z-index:2}
+.android-client.map-first .map-connection-overlay{z-index:9;top:56px;right:59px;left:8px;max-width:calc(100% - 67px)}
+.android-client.map-first .territory-context{
+  position:absolute;z-index:12;bottom:31px;left:8px;right:8px;min-width:0;max-width:calc(100% - 16px);
+  padding:7px 9px 8px;border-radius:9px;border:1px solid #4c757d;
+  background:linear-gradient(115deg,#142e3ef7,#152c3bf7);box-shadow:0 7px 25px #020b13b0;
+}
+.context-heading{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.context-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.context-identity>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.context-identity h2{font-size:17px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.context-identity small{font-size:11px;line-height:1.2;color:#aec7d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.context-hex{color:var(--context-color);background:color-mix(in srgb,var(--context-color) 16%,#142b3c);border:1px solid color-mix(in srgb,var(--context-color) 70%,#142b3c);width:37px;height:37px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.context-close{width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 auto}
+.context-actions{display:flex;align-items:stretch;gap:7px;margin-top:4px}
+.context-actions .btn{height:44px;min-height:44px;flex:1;justify-content:center;font-size:12px;padding:7px 9px;text-align:center;white-space:nowrap;overflow:hidden;min-width:0}
+.context-actions .context-detail{flex:0 0 74px;width:74px}
+.context-hint{font-size:10px;color:#a1c0cb;display:block;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+.android-client.map-first .command-overlay{
+  position:absolute;z-index:20;left:8px;right:8px;bottom:31px;top:auto;width:auto;height:min(61%,500px);min-height:0;max-height:calc(100% - 47px);min-width:0;
+  overflow:hidden;border:1px solid #4c687c;border-radius:12px;display:flex;flex-direction:column;
+  background:#122533f7;box-shadow:0 -6px 28px #030b11c9;
+}
+.android-client.map-first .command-overlay .panel-heading{min-height:48px;padding:4px 10px;flex:0 0 auto}
+.android-client.map-first .command-overlay .panel-heading h2{font-size:16px;line-height:1.18}
+.android-client.map-first .command-overlay .panel-heading .eyebrow{font-size:9px}
+.android-client.map-first .command-overlay .panel-back{width:44px;height:44px;min-width:44px;min-height:44px}
+.android-client.map-first .command-overlay .detail-content{flex:1 1 0;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.android-client.map-first .command-overlay .detail-content .btn,.android-client.map-first .command-overlay .detail-content .mini-btn,.android-client.map-first .command-overlay .detail-content select,.android-client.map-first .command-overlay .detail-content .owned-row{min-height:44px}
+.android-client.map-first .activity-panel{display:none}
+.android-client.map-first .activity-panel.landscape-feed-open{display:flex;position:absolute;z-index:22;left:8px;right:8px;bottom:31px;top:auto;height:min(52%,430px);width:auto;min-height:0;background:#102635f7;border:1px solid #45667a;box-shadow:0 -7px 25px #050c15a0}
+.android-client.map-first .activity-panel.landscape-feed-open .activity-heading{min-height:44px;flex:0 0 44px;padding:6px 10px}
+.android-client.map-first .activity-panel.landscape-feed-open .activity-list{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.android-client.map-first .activity-normal-label{display:none}
+.android-client.map-first .activity-landscape-close{display:inline;color:#aee1d7;font-size:12px}
+.android-client.map-first .sidebar{display:none;position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);bottom:calc(46px + env(safe-area-inset-bottom));width:min(300px,85vw);z-index:61;border-radius:0 12px 12px 0;box-shadow:12px 0 40px #0009;padding:10px}
+.android-client.map-first .sidebar.sidebar-open{display:flex}
+.android-client.map-first .sidebar .side-scroll{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.android-client.map-first .sidebar .nav-item{min-height:44px}
+.android-client.map-first .mobile-sidebar-overlay{display:block;position:fixed;inset:0 0 calc(46px + env(safe-area-inset-bottom));z-index:60;background:#070e189c}
+.android-client.map-first .mobile-nav{
+  position:static;display:flex;align-items:stretch;justify-content:space-around;flex:0 0 calc(46px + env(safe-area-inset-bottom));
+  height:calc(46px + env(safe-area-inset-bottom));min-height:46px;
+  padding-bottom:env(safe-area-inset-bottom);z-index:65;background:#112735;border-top:1px solid #315065;box-shadow:0 -5px 18px #0b142070;
+}
+.android-client.map-first .mobile-nav button{min-width:44px;min-height:44px;gap:3px;line-height:1;font-size:10px;white-space:nowrap}
+.android-client.map-first .mobile-nav button svg{width:18px;height:18px}
+.android-client.map-first .statusbar{display:none}
+.android-client.map-first .toast-region{bottom:calc(52px + env(safe-area-inset-bottom));right:8px;max-width:min(350px,calc(100% - 16px))}
+.android-client.map-first .confirm-modal{max-height:calc(100dvh - 24px);overflow-y:auto}
+.android-client.map-first .confirm-modal .btn{min-height:44px}
+@media(orientation:landscape){
+  .android-client.map-first .topbar{height:48px;min-height:48px;flex:0 0 48px;flex-wrap:nowrap;gap:6px;padding:2px 6px}
+  .android-client.map-first .topbar .brand{order:0;max-width:145px}
+  .android-client.map-first .topbar-right{order:2;margin:0;gap:4px}
+  .android-client.map-first .topbar .hud{order:1;flex:1 1 0;width:auto;gap:4px}
+  .android-client.map-first .hud-stat{max-height:41px;padding:4px 6px}
+  .android-client.map-first .mobile-nav{flex-basis:calc(44px + env(safe-area-inset-bottom));height:calc(44px + env(safe-area-inset-bottom));min-height:44px}
+  .android-client.map-first .mobile-nav button{flex-direction:row;gap:5px;font-size:11px}
+  .android-client.map-first .map-stage .cw-map-toolbar{top:6px;right:6px;flex-direction:row;gap:3px;align-items:center}
+  .android-client.map-first .map-stage .cw-map-zoom-tools{flex-direction:row;gap:3px}
+  .android-client.map-first .map-stage .cw-map-city-strip{top:6px;left:7px;max-width:calc(100% - 290px)}
+  .android-client.map-first .map-stage .cw-map-status{left:8px;right:auto;bottom:72px;max-width:min(100% - 100px,405px);gap:3px}
+  .android-client.map-first .map-stage .cw-map-legend{left:8px;bottom:25px;max-width:calc(100% - 90px);padding:5px 7px}
+  .android-client.map-first .map-stage .cw-map-coordinates{bottom:25px;right:8px}
+  .android-client.map-first .territory-context{left:auto;right:8px;bottom:25px;width:min(330px,45%);min-width:250px;max-width:calc(100% - 16px)}
+  .android-client.map-first .command-overlay{top:7px;bottom:25px;left:auto;right:8px;width:min(350px,52%);height:auto;max-height:none}
+  .android-client.map-first .activity-panel.landscape-feed-open{left:8px;right:auto;top:7px;bottom:25px;width:min(460px,60%);height:auto;max-height:none}
+  .android-client.map-first .sidebar{bottom:calc(44px + env(safe-area-inset-bottom));width:min(280px,48vw)}
+  .android-client.map-first .mobile-sidebar-overlay{bottom:calc(44px + env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-width:760px){
+  .android-client.map-first .topbar{gap:4px}
+  .android-client.map-first .topbar .brand>div>span{font-size:10px}
+  .android-client.map-first .topbar .brand>svg{width:21px;height:27px}
+  .android-client.map-first .hud-stat{padding:3px 4px;gap:4px}
+  .android-client.map-first .hud-stat strong{font-size:14px}
+  .android-client.map-first .hud-icon{width:18px;height:20px}
+  .android-client.map-first .hud-icon>svg{width:14px;height:14px}
+  .android-client.map-first .map-stage .cw-map-city-chip{padding:4px 6px;font-size:10px}
+  .android-client.map-first .territory-context{width:min(304px,48%);min-width:232px}
+}
+@media(max-width:380px){
+  .android-client.map-first .topbar .brand>div>span{font-size:11px}
+  .android-client.map-first .topbar .brand>svg{width:23px}
+  .android-client.map-first .topbar-right{gap:3px}
+  .android-edge-controls{gap:3px}
+}
+@media(orientation:landscape) and (max-width:568px){
+  .android-client.map-first .topbar .brand>div{display:none}
+  .android-client.map-first .season-box small{display:none}
+  .android-client.map-first .map-stage .cw-map-city-strip{top:53px;max-width:calc(100% - 16px)}
+  .android-client.map-first .map-stage .cw-map-status{bottom:64px}
+  .android-client.map-first .territory-context{min-width:220px}
+}

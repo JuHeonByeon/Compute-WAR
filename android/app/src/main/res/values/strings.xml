@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Compute War</string>
+    <string name="loading">Connecting to the game…</string>
+    <string name="network_title">Connection unavailable</string>
+    <string name="network_release">Check your network connection and try again. The game server must be available over its approved HTTPS origin.</string>
+    <string name="network_debug">Start the local game server, then run adb reverse tcp:8000 tcp:8000. This private test cannot use a remote HTTP server.</string>
+    <string name="blocked_title">Navigation blocked</string>
+    <string name="blocked_body">This link is outside the approved game origin. No external page was opened.</string>
+    <string name="tls_title">Secure connection failed</string>
+    <string name="tls_body">The certificate or secure connection could not be verified. The game stopped; it will not bypass the check.</string>
+    <string name="config_title">Game origin unavailable</string>
+    <string name="config_body">This build has no valid approved game origin. It cannot start a network session.</string>
+    <string name="renderer_title">Game view stopped</string>
+    <string name="renderer_body">The Android WebView renderer stopped. Retry to create a new game view.</string>
+    <string name="retry">Retry</string>
+    <string name="close_app">Close app</string>
+</resources>

@@ -1,0 +1,9 @@
+id,owner,scope,acceptance,status
+T01,A,contract/clone,original v3 preserved and v4 contract,PASS_LOCAL
+T02,B,geo city grouping,3 cities H3 nested radii and safe map,PASS_LOCAL
+T03,C,personal city core,base ownership and slot/invite ledger+compute,PASS_LOCAL
+T04,D,politics/federation,ballot eligibility and affiliation on contest,PASS_LOCAL
+T05,E,web UI,lobby city and functional election/claim/slot controls,PASS_LOCAL
+T06,F,map UX,city overview and personal holdings map,PASS_LOCAL
+T07,G,independent QA,actual API and browser tests,PASS_LOCAL
+T08,A,release package,local build source handover with evidence,PACKAGED
