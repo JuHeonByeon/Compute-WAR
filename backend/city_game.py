@@ -12,6 +12,7 @@ from typing import Callable
 
 from .game import GameError, fail, iso, require_fields
 from .city_map import CITY_DEFS, get_city_map
+from .city_units import init_units, advance_units, ready_power, unit_state, handle_unit_action
 
 BASE_SLOTS=7
 MAX_SLOTS=37
@@ -39,6 +40,7 @@ class CityStore:
             self._init_schema()
             from .city_governance import init_governance
             init_governance(self.db)
+            init_units(self.db)
         except BaseException:
             self.db.close()
             raise
@@ -169,6 +171,7 @@ class CityStore:
                 self.db.execute("UPDATE players SET food=min(500,food+?),materials=min(500,materials+?),energy=min(500,energy+?),last_tick=last_tick+? WHERE id=?",
                     ((p["level"]+1)*ticks,(p["level"]+1)*ticks,p["level"]*ticks,5*ticks,p["id"]))
                 changed=True
+            if advance_units(self.db,now):changed=True
             # Persist observed server clock even when no tick; no 5-second rollback allowance.
             self.db.execute("UPDATE game_meta SET last_now=? WHERE id=1",(now,))
             if changed:self.bump()
@@ -283,7 +286,7 @@ class CityStore:
     def player_power(self,pid)->int:
         p=self.player(pid)
         bonus=max(0.,min(.1 if p["platform"]=="mobile" else .5,p["compute_bonus"]))
-        return math.floor((100+25*math.log(max(1,self.owned(pid))))*(1+.03*p["research_level"])*(1+bonus))
+        return math.floor((100+25*math.log(max(1,self.owned(pid))))*(1+.03*p["research_level"])*(1+bonus))+ready_power(self.db,pid)
 
     def city_power(self,cid)->int:
         return sum(self.player_power(row[0]) for row in self.db.execute("SELECT id FROM players WHERE city_id=?",(cid,)).fetchall())
@@ -357,6 +360,7 @@ class CityStore:
                   "resources":{k:p[k] for k in ("food","materials","energy")},
                   "owned_count":self.owned(p["id"]),"slot_limit":p["slot_limit"],"research_level":p["research_level"],
                   "capacity_tier":p["capacity_tier"],"compute_bonus":p["compute_bonus"],"power":self.player_power(p["id"]),
+                  "units":unit_state(self.db,p["id"]),
                   "cp":self._cp(p["id"]),"coins":p["coins"],"coin_ledger":self._coins_recent(p["id"]),"invite_code":p["invite_code"],"invite_qualified_count":len(self.qualified_invites(p["id"],now)),
                   "total_invite_qualified_count":len(self.qualified_invites(p["id"],now,unclaimed=False))},
             "cities":cities,"alliances":alliances,"capital_id":p["capital_id"],
@@ -403,6 +407,8 @@ class CityStore:
                 balance=self._coin_change(p["id"],-REDEEM_COIN_COST,"REDEEM_MATERIALS","act:"+action_id,now)
                 self.db.execute("UPDATE players SET materials=materials+? WHERE id=?",(REDEEM_MATERIALS,p["id"]))
                 result={"result":"redeemed_materials","coins":balance,"materials_added":REDEEM_MATERIALS,"payment":False}
+            elif typ in ("UNIT_PRODUCE","UNIT_REPAIR"):
+                result=handle_unit_action(self,p["id"],typ,payload,now)
             elif typ in CORE_ACTIONS:
                 result=self._core_action(p,typ,payload,now)
             else:

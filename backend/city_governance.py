@@ -11,6 +11,7 @@ import math
 import secrets
 import sqlite3
 from typing import Any
+from .city_units import lock_ready_units, settle_units
 
 
 DEMO_SECONDS = 60
@@ -482,7 +483,8 @@ def _contest_action(store, actor, typ, payload, now):
     if not affiliation_ok:
         if typ == "CONTEST_FINALIZE":
             db.execute("UPDATE gov_contests SET status='rejected',reason='AFFILIATION_CHANGED' WHERE id=?", (ident,))
-            return {"contest_id": ident, "status": "rejected", "reason": "AFFILIATION_CHANGED"}
+            units=settle_units(db,ident,now,rejected=True)
+            return {"contest_id": ident, "status": "rejected", "reason": "AFFILIATION_CHANGED","unit_results":units}
         fail(409, "AFFILIATION_CHANGED", "City affiliations no longer match this contest.")
     if typ == "CONTEST_SUPPORT":
         if _row(db, "SELECT 1 FROM gov_contest_support WHERE contest_id=? AND player_id=?", (ident, actor["id"])):
@@ -494,7 +496,10 @@ def _contest_action(store, actor, typ, payload, now):
         if type(power) is not int or not 0 <= power <= 1_000_000:
             fail(503, "INVALID_GAME_SCORE", "Server game score unavailable.")
         db.execute("INSERT INTO gov_contest_support VALUES(?,?,?,?)", (ident, actor["id"], actor["city_id"], power))
-        return {"contest_id": ident, "recorded": True, "power": power}
+        # Snapshot before locking: engaged units' live ready bonus drops to zero
+        # but this recorded contribution remains immutable.
+        unit_points=lock_ready_units(db,actor["id"],ident)
+        return {"contest_id": ident, "recorded": True, "power": power,"unit_points":unit_points}
     eligible, support_count, attacker_power, defender_power = _contest_counts(db, contest)
     if now < contest["ends_at"] and support_count < eligible:
         fail(409, "CONTEST_OPEN", "Wait until all eligible residents join or the deadline.")
@@ -508,9 +513,10 @@ def _contest_action(store, actor, typ, payload, now):
         _set_lock(db, defender["id"], now + CONTEST_COOLDOWN_SECONDS, now + CONTEST_PROTECTION_SECONDS)
     _set_lock(db, attacker["id"], now + CONTEST_COOLDOWN_SECONDS)
     db.execute("UPDATE gov_contests SET status='finalized',winner_city_id=? WHERE id=?", (winner["id"], ident))
+    units=settle_units(db,ident,now,tied=attacker_power==defender_power)
     store.event("CITY_CONTEST_FINALIZED", f"{winner['name']} won a fictional influence contest.", now)
     return {"contest_id": ident, "status": "finalized", "winner_city_id": winner["id"],
-            "attacker_power": attacker_power, "defender_power": defender_power}
+            "attacker_power": attacker_power, "defender_power": defender_power,"unit_results":units}
 
 
 FIELDS = {

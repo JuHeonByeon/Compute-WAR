@@ -176,7 +176,7 @@ class ActionBody(BaseModel):
     model_config=ConfigDict(extra="forbid")
     action_id: str=Field(min_length=8,max_length=100,pattern=r"^[a-zA-Z0-9_-]+$")
     expected_version: StrictInt=Field(ge=0,le=2**53-1)
-    type: Literal["CLAIM","BUILD","RESEARCH","MOCK_SLOT","INVITE_CLAIM","COIN_REDEEM","ELECTION_OPEN","ELECTION_NOMINATE","ELECTION_VOTE","ELECTION_FINALIZE","PROPOSAL_OPEN","PROPOSAL_VOTE","PROPOSAL_FINALIZE","CONTEST_SUPPORT","CONTEST_FINALIZE"]
+    type: Literal["CLAIM","BUILD","RESEARCH","MOCK_SLOT","INVITE_CLAIM","COIN_REDEEM","UNIT_PRODUCE","UNIT_REPAIR","ELECTION_OPEN","ELECTION_NOMINATE","ELECTION_VOTE","ELECTION_FINALIZE","PROPOSAL_OPEN","PROPOSAL_VOTE","PROPOSAL_FINALIZE","CONTEST_SUPPORT","CONTEST_FINALIZE"]
     payload: dict[str,Any]
 
 router=APIRouter(prefix="/api/v4")
@@ -217,6 +217,7 @@ async def post_action(body:ActionBody, request:Request):
 
 @router.get("/cities")
 async def cities():
+    store().tick()
     return {"cities":store().public_cities(),"version":get_current_version()}
 
 @router.get("/eventlog")

@@ -419,3 +419,25 @@
   .android-client.map-first .map-stage .cw-map-status{bottom:64px}
   .android-client.map-first .territory-context{min-width:220px}
 }
+
+/* Fleet overlays stay in the existing command drawer: the map does not resize. */
+.unit-fleet-summary{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border:1px solid #39566a;border-radius:8px;background:#102635}
+.unit-fleet-summary>span{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b5cbd5}
+.unit-fleet-summary b{color:#dfeffa;font-size:16px;font-variant-numeric:tabular-nums}
+.unit-fleet-summary>small,.unit-card-identity small,.unit-card-header small,.unit-repair-cost small{font-size:11px;color:#9ab9c7;line-height:1.4}
+.unit-catalog,.unit-fleet{display:flex;flex-direction:column;gap:8px}
+.unit-card-identity,.unit-card-header{display:flex;align-items:center;gap:9px;min-width:0}
+.unit-card-identity>div,.unit-card-header>div,.unit-repair-cost{display:flex;flex-direction:column;gap:3px;min-width:0}
+.unit-card-identity{margin:8px 0}
+.unit-card-identity strong,.unit-repair-cost strong{font-size:12px;color:#e4edf1;line-height:1.4;overflow-wrap:anywhere}
+.unit-symbol{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:8px;border:1px solid #466b77;color:#89dacb;background:#1c3844}
+.unit-card-header>div{flex:1}
+.unit-card-header strong{font-size:14px}
+.unit-status{font-size:10px;line-height:1.2;flex:0 0 auto;padding:5px 7px;border-radius:5px;border:1px solid #627385;background:#253f51;color:#c9dae1;font-weight:700}
+.unit-status-ready{color:#9ce7d2;background:#173f3a;border-color:#367e6e}
+.unit-status-damaged{color:#ffc2a0;background:#52352c;border-color:#9b6349}
+.unit-status-engaged{color:#f4d797;background:#4a3e29;border-color:#8d7044}
+.unit-status-producing,.unit-status-repairing,.unit-status-cooldown{color:#b5ccff;background:#263c5a;border-color:#4c6895}
+.unit-countdown{font-variant-numeric:tabular-nums;color:#c7def8!important}
+.unit-repair-cost{margin-top:8px}
+@media(max-width:420px){.unit-card-header{gap:6px}.unit-symbol{width:38px;height:38px;flex-basis:38px}.unit-status{padding:4px 5px}.unit-card-identity strong,.unit-repair-cost strong{font-size:11px}}
